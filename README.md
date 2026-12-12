@@ -1,154 +1,707 @@
+
 # Smart Office Debloat V8.3.3 — Professional Console Edition
 
-![Version](https://img.shields.io/badge/version-8.3.3-22c55e) ![Platform](https://img.shields.io/badge/platform-Windows-0078D4) ![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5391FE) ![Status](https://img.shields.io/badge/status-release%20candidate-orange)
+![Version](https://img.shields.io/badge/version-8.3.3-22c55e)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
+![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5391FE)
+![Status](https://img.shields.io/badge/status-release%20candidate-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F61%20Detections-brightgreen?logo=virustotal)](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
 
 **Dev by Rizki Alam Ramdhani**
 
-Portable Windows optimization and application cleanup tool berbasis CMD dan Windows PowerShell, dengan pendekatan allowlist, audit sistem, dan Dual Recovery Engine. Dirancang untuk komputer perkantoran dengan sumber daya terbatas.
+**Majalengka Cyber Tester**
 
-## Fitur utama
+---
+
+## Tentang Proyek
+
+Smart Office Debloat merupakan tools portabel untuk optimasi konfigurasi Windows, pengelolaan aplikasi, pembersihan bloatware, pemeriksaan kesehatan sistem, dan pemulihan konfigurasi berbasis CMD dan Windows PowerShell.
+
+Tools ini menggunakan pendekatan daftar aplikasi yang disetujui (allowlist), audit sistem, perlindungan aplikasi produktivitas, serta Dual Recovery Engine.
+
+Dirancang untuk membantu pemeliharaan komputer pribadi, perkantoran, perusahaan, instansi, dan perangkat dengan sumber daya terbatas.
+
+---
+
+## Fitur Utama
 
 - **Professional Multi-Color Console:** tema hitam, warna status dan kategori, tabel proses, lebar separator adaptif, 14 tahapan bernomor, timer dan laporan akhir.
-- **Color-coded status:** hijau untuk sukses/proteksi, cyan untuk sistem, kuning untuk tindakan manual, merah untuk kegagalan/bloatware, magenta untuk engine, abu-abu untuk informasi sekunder.
 
-- **One-click execution:** satu CMD, tanpa instalasi atau menu optimasi.
+- **Color-coded Status:** hijau untuk sukses/proteksi, cyan untuk sistem, kuning untuk tindakan manual, merah untuk kegagalan/bloatware, magenta untuk engine, abu-abu untuk informasi sekunder.
+
+- **One-click Execution:** satu file CMD, tanpa instalasi tambahan atau pemilihan menu optimasi.
+
 - **Dual Recovery Engine:** backup konfigurasi, validasi SHA-256, MachineGuid, Restore CMD otomatis, dan System Restore Point baru yang wajib terverifikasi sebelum optimasi.
-- **Restore frequency override:** interval pembuatan restore point diubah sementara dan dikembalikan melalui `finally`; nilai awal dicatat dalam XML.
-- **Application inventory:** klasifikasi SYSTEM, PROTECTED, BLOATWARE, OPTIONAL, REVIEW, UNKNOWN; inventaris desktop, Appx dan provisioned packages.
-- **Approved cleanup:** penghapusan berdasarkan nama yang ditentukan dalam kode; verifikasi hasil, pemeriksaan GUID MSI dan timeout uninstaller 120 detik.
-- **Memory optimization:** Memory Compression bila tersedia, automatic pagefile, kebijakan background Edge dan Widgets pada Windows modern.
-- **Startup cleanup:** hanya nama startup tertentu, dengan ekspor registry sebelum perubahan. Scheduled tasks diaudit, bukan dinonaktifkan.
-- **Windows Update policy:** menetapkan NoAutoUpdate dan NoAutoRebootWithLoggedOnUsers. Efektivitas kebijakan bergantung pada edisi Windows; bukan pemblokiran update yang dijamin.
-- **Safe temporary cleanup:** file tingkat teratas berumur lebih dari tujuh hari pada TEMP, Windows Temp dan D3DSCache; melewati reparse points dan file yang gagal dihapus.
-- **System diagnostics:** RAM, CPU, uptime, disk, storage health jika tersedia, default HTTPS browser, proses, startup, scheduled tasks dan audit uninstaller.
-- **Portable reports:** log, CSV, HTML dan backup tersimpan di lokasi CMD.
 
-## Kompatibilitas yang ditargetkan
+- **Restore Frequency Override:** interval pembuatan restore point diubah sementara dan dikembalikan melalui `finally`; nilai awal dicatat dalam XML.
 
-| Windows | PowerShell bawaan umum | Appx removal | Memory Compression |
+- **Application Inventory:** klasifikasi SYSTEM, PROTECTED, BLOATWARE, OPTIONAL, REVIEW dan UNKNOWN; inventaris aplikasi desktop, Appx dan provisioned packages.
+
+- **Approved Cleanup:** penghapusan berdasarkan nama aplikasi yang ditentukan dalam kode, verifikasi hasil, pemeriksaan GUID MSI dan timeout uninstaller 120 detik.
+
+- **Office Application Protection:** perlindungan aplikasi perkantoran, PDF, browser utama, aplikasi remote desktop, printer, driver, runtime dan aplikasi operasional yang dikenali.
+
+- **Browser Management:** mendeteksi browser alternatif sebagai kandidat penghapusan, dengan tetap mempertahankan Google Chrome, Mozilla Firefox dan Microsoft Edge WebView2 Runtime.
+
+- **Memory Optimization:** Memory Compression bila tersedia, Automatic Pagefile, kebijakan background Microsoft Edge dan Widgets pada Windows modern.
+
+- **Startup Cleanup:** pengelolaan startup berdasarkan nama aplikasi tertentu, dengan ekspor registry sebelum perubahan. Scheduled Tasks diaudit, bukan dinonaktifkan.
+
+- **Windows Update Policy:** menetapkan NoAutoUpdate dan NoAutoRebootWithLoggedOnUsers. Efektivitas kebijakan bergantung pada edisi Windows dan bukan pemblokiran update yang dijamin.
+
+- **Safe Temporary Cleanup:** pembersihan file tingkat teratas berumur lebih dari tujuh hari pada TEMP, Windows Temp dan D3DSCache; melewati reparse points dan file yang gagal dihapus.
+
+- **System Diagnostics:** pemeriksaan RAM, CPU, uptime, disk, storage health jika tersedia, default HTTPS browser, proses, startup, Scheduled Tasks dan audit uninstaller.
+
+- **Verified Application Removal:** pemeriksaan ulang registrasi aplikasi setelah proses uninstall untuk memastikan hasil penghapusan.
+
+- **Portable Reports:** log, CSV, HTML dan backup tersimpan berdasarkan lokasi file CMD.
+
+---
+
+## Klasifikasi Aplikasi
+
+| Kategori | Keterangan |
+|---|---|
+| SYSTEM | Komponen sistem operasi Windows |
+| PROTECTED | Aplikasi penting yang dilindungi |
+| BLOATWARE | Aplikasi dalam daftar target penghapusan |
+| OPTIONAL | Aplikasi opsional yang dipertahankan secara default |
+| REVIEW | Aplikasi yang membutuhkan pemeriksaan lebih lanjut |
+| UNKNOWN | Aplikasi yang belum dikenali |
+
+Aplikasi yang tidak dikenal tidak dihapus secara otomatis.
+
+Klasifikasi menggunakan aturan identifikasi yang telah ditentukan dalam source code.
+
+---
+
+## Kompatibilitas Sistem Operasi
+
+| Sistem Operasi | Windows PowerShell | Status Kompatibilitas |
+|---|---|---|
+| Windows 8 | 3.0 | Menunggu pengujian |
+| Windows 8.1 | 4.0 | Menunggu pengujian |
+| Windows 10 | 5.x | Berhasil diuji |
+| Windows 11 | 5.1 | Berhasil diuji |
+
+### Dukungan Fitur Berdasarkan Sistem Operasi
+
+| Windows | PowerShell Bawaan Umum | Penghapusan Appx | Memory Compression |
 |---|---|---|---|
 | 8 (6.2) | 3.0 | Manual | Dilewati |
 | 8.1 (6.3) | 4.0 | Manual | Dilewati |
 | 10 (10.0) | 5.x (bergantung build) | Jika parameter AllUsers tersedia | Jika didukung |
 | 11 (10.0) | 5.1 | Jika parameter AllUsers tersedia | Jika didukung |
 
-Windows client saja; administrator, Windows PowerShell 3.0+, akses tulis ke folder CMD, System Restore yang berfungsi, dan minimal 1 GB ruang kosong pada drive sistem untuk pemeriksaan awal. Batas 1 GB tidak menjamin kecukupan ruang VSS. Eksekusi V8.3.3 telah diuji pada Windows 11 Home Single Language build 26100; Windows 8/8.1/10 masih merupakan target kompatibilitas. Windows 8/8.1 sudah tidak mendapat dukungan keamanan reguler.
+### Lingkungan Pengujian Terverifikasi
 
-## Instalasi dan penggunaan
+- Windows 10 Pro — Build 19045 (64-bit).
+- Windows 11 Home Single Language — Build 26100 (64-bit).
 
-1. Simpan `Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd` ke folder lokal yang tepercaya dan dapat ditulis.
-2. Baca daftar aplikasi target di sumber CMD. Backup data penting dan tutup aplikasi yang sedang digunakan.
-3. Klik kanan CMD → **Run as administrator**. Proses otomatis langsung berjalan dan mengubah konfigurasi sistem jika recovery gate lolos.
-4. Tunggu `MISSION REPORT` dan `ENGINE EXIT`. Periksa log serta laporan HTML.
+Eksekusi engine utama, pembuatan System Restore Point, klasifikasi aplikasi, penghapusan bloatware yang disetujui, optimasi konfigurasi sistem dan pembuatan laporan telah diuji pada lingkungan tersebut.
+
+Pengujian pemulihan sistem secara menyeluruh serta kompatibilitas Windows 8 dan Windows 8.1 masih diperlukan.
+
+Windows 8 dan Windows 8.1 sudah tidak mendapatkan dukungan keamanan reguler dari Microsoft.
+
+---
+
+## Persyaratan Sistem
+
+| Komponen | Persyaratan |
+|---|---|
+| Sistem Operasi | Windows Client |
+| Windows PowerShell | 3.0 atau lebih baru |
+| Hak Akses | Administrator |
+| RAM | 4 GB direkomendasikan sebagai minimum |
+| Ruang Kosong Drive Sistem | Minimal 1 GB untuk pemeriksaan awal |
+| System Restore | Tersedia dan berfungsi |
+| Folder CMD | Memiliki izin tulis |
+| Instalasi Tambahan | Tidak diperlukan |
+| Koneksi Internet | Tidak diperlukan untuk operasi utama |
+
+Batas ruang kosong 1 GB merupakan pemeriksaan awal dan tidak menjamin kecukupan ruang VSS atau keberhasilan pembuatan System Restore Point.
+
+---
+
+## Instalasi dan Penggunaan
+
+1. Unduh `Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd`.
+2. Simpan file CMD ke folder lokal yang tepercaya dan dapat ditulis.
+3. Baca daftar aplikasi target di source code CMD.
+4. Backup data penting dan tutup aplikasi yang sedang digunakan.
+5. Klik kanan file CMD.
+6. Pilih **Run as administrator**.
+7. Tunggu seluruh proses selesai.
+8. Periksa `MISSION REPORT` dan `ENGINE EXIT`.
+9. Periksa log serta laporan HTML.
+
+### Melalui Command Prompt
+
+Buka Command Prompt sebagai Administrator, kemudian jalankan:
 
 ```cmd
 Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd
 ```
 
-## Alur kerja
+Proses otomatis langsung berjalan dan mengubah konfigurasi sistem apabila pemeriksaan pemulihan wajib berhasil.
+
+---
+
+## Alur Kerja
 
 ```mermaid
 flowchart TD
- A[Administrator dan folder output] --> B[Generate Restore CMD]
- B --> C[Backup dan SHA-256]
- C --> D[Create and verify System Restore Point]
- D --> E{Verified?}
- E -->|No| F[Abort optimization]
- E -->|Yes| G[Health and application inventory]
- G --> H[Supported optimization and approved cleanup]
- H --> I[Final verification and reports]
+    A[Administrator dan folder output] --> B[Pembuatan Restore CMD]
+    B --> C[Backup dan validasi SHA-256]
+    C --> D[Pembuatan dan verifikasi System Restore Point]
+    D --> E{Pemulihan terverifikasi?}
+    E -->|Tidak| F[Batalkan optimasi]
+    E -->|Ya| G[Pemeriksaan kesehatan sistem]
+    G --> H[Inventarisasi dan klasifikasi aplikasi]
+    H --> I[Optimasi konfigurasi sistem]
+    I --> J[Pengelolaan Windows Update]
+    J --> K[Penghapusan aplikasi yang disetujui]
+    K --> L[Pembersihan file sementara]
+    L --> M[Verifikasi akhir]
+    M --> N[Pembuatan log dan laporan]
+    N --> O[Mission Report]
 ```
 
-## Aplikasi dan perlindungan
+---
 
-Target meliputi paket tertentu dari Xbox/Gaming Services, Solitaire, Netflix, Instagram, Clipchamp, Copilot, Bing News/Weather, Skype, Teams, Phone Link, Wallet, People, Get Help, Movies & TV, Media Player (ZuneMusic), beberapa aplikasi OEM, OneDrive, Quick Share, PC Health Check dan Teams Meeting Add-in. Tidak semua aplikasi dengan merek tersebut pasti cocok dengan nama paket yang ada dalam allowlist.
+## Aplikasi dan Perlindungan
 
-Chrome, Firefox, Office, WPS, Nitro, Foxit, Acrobat, WinRAR, VNC, WebView2, printer, driver, runtime dan aplikasi operasional yang dikenali oleh aturan proteksi dimaksudkan untuk dipertahankan. Aplikasi tidak dikenal tidak ditargetkan otomatis. Edge dan browser alternatif tertentu merupakan target, tetapi browser EXE diarahkan ke uninstall manual; MSI yang memenuhi validasi dapat diproses. OneDrive legacy dipertahankan. Aplikasi opsional seperti To Do, Camera dan Power Automate tidak dipilih oleh launcher standar.
+### Target Penghapusan
 
-## Output
+Target penghapusan meliputi paket tertentu dari:
+
+- Xbox dan Gaming Services.
+- Microsoft Solitaire Collection.
+- Netflix.
+- Instagram.
+- Microsoft Clipchamp.
+- Microsoft Copilot.
+- Bing News.
+- Bing Weather.
+- Skype.
+- Microsoft Teams.
+- Phone Link.
+- Microsoft Wallet.
+- Microsoft People.
+- Microsoft Get Help.
+- Microsoft Messaging.
+- Microsoft Mobile Plans.
+- Movies & TV.
+- Media Player (ZuneMusic).
+- Microsoft PC Manager.
+- Microsoft OneDrive.
+- Google Quick Share.
+- Windows PC Health Check.
+- Microsoft Teams Meeting Add-in.
+- HP JumpStarts.
+- HP Energy Star.
+- Dropbox OEM.
+- Booking.com.
+- LinkedIn.
+- WildTangent Games.
+- Aplikasi OEM tertentu.
+
+Tidak semua aplikasi dengan merek tersebut pasti cocok dengan nama paket yang ada dalam allowlist.
+
+Penghapusan bergantung pada metode uninstall, konteks instalasi, kemampuan sistem operasi dan ketersediaan paket.
+
+### Aplikasi yang Dilindungi
+
+#### Browser
+
+- Google Chrome.
+- Mozilla Firefox.
+- Microsoft Edge WebView2 Runtime.
+
+#### Aplikasi Perkantoran
+
+- Microsoft Office.
+- Microsoft 365.
+- Microsoft Word.
+- Microsoft Excel.
+- Microsoft PowerPoint.
+- Microsoft Outlook Desktop.
+- Microsoft Access.
+- WPS Office.
+- LibreOffice.
+
+#### Aplikasi PDF
+
+- Nitro PDF.
+- Nitro Pro.
+- Foxit PDF Reader.
+- Foxit PDF Editor.
+- Adobe Acrobat.
+- Adobe Reader.
+- Sumatra PDF.
+
+#### Aplikasi Arsip
+
+- WinRAR.
+- WinZip.
+- 7-Zip.
+
+#### Aplikasi Remote Desktop
+
+- VNC Server.
+- VNC Viewer.
+- AnyDesk.
+- TeamViewer.
+- RustDesk.
+
+#### Aplikasi Administrasi IT
+
+- MikroTik WinBox.
+- PuTTY.
+- FileZilla.
+- WinSCP.
+- MySQL.
+- MariaDB.
+- PostgreSQL.
+- Microsoft SQL Server.
+- ODBC.
+
+#### Driver dan Komponen Sistem
+
+- Driver Intel.
+- Driver AMD.
+- Driver NVIDIA.
+- Driver Realtek.
+- Driver printer.
+- Microsoft Visual C++ Redistributable.
+- Microsoft .NET Runtime.
+- Java Runtime.
+- Microsoft Defender.
+- Windows Security.
+- Framework Windows yang diperlukan.
+
+#### Aplikasi Operasional
+
+- SIMRS.
+- Aplikasi BPJS yang dikenali.
+- Aplikasi E-Klaim yang dikenali.
+- Aplikasi operasional lain yang sesuai aturan perlindungan.
+
+Aplikasi yang tidak dikenal tidak ditargetkan secara otomatis.
+
+Microsoft Edge dan browser alternatif tertentu merupakan target, tetapi browser dengan uninstaller EXE diarahkan ke uninstall manual. MSI yang memenuhi validasi dapat diproses.
+
+OneDrive pada Windows legacy dipertahankan.
+
+Aplikasi opsional seperti Microsoft To Do, Windows Camera dan Power Automate tidak dipilih oleh launcher standar.
+
+Perlindungan aplikasi didasarkan pada aturan identifikasi dalam source code dan bukan jaminan kompatibilitas terhadap seluruh aplikasi pihak ketiga.
+
+---
+
+## Struktur Output
+
+Folder backup, log dan laporan dibuat secara otomatis berdasarkan lokasi file CMD.
 
 ```text
 Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd
 Smart_Office_Debloat_Restore_V8.3.3_<run-id>.cmd
+
 SmartOfficeDebloat/
-  Backup/<run-id>/
-    MachineGuid.txt
-    RecoveryManifest.csv
-    PreflightMemory.xml
-    PreflightPagefile.xml
-    PreflightPagefileSettings.xml
-    PreflightPolicies.xml
-    RestoreFrequencyBefore.xml
-    SystemRestorePoint.csv
-  Logs/<run-id>/
-    Launcher.log
-    Console.log
-    Events.csv
-  Reports/<run-id>/
-    Compatibility.csv
-    Classification.csv
-    SystemHealth.csv
-    SystemRestorePoint.csv
-    Final_Report.html
+|
+|-- Backup/
+|   |-- <run-id>/
+|       |-- MachineGuid.txt
+|       |-- RecoveryManifest.csv
+|       |-- PreflightMemory.xml
+|       |-- PreflightPagefile.xml
+|       |-- PreflightPagefileSettings.xml
+|       |-- PreflightPolicies.xml
+|       |-- RestoreFrequencyBefore.xml
+|       |-- SystemRestorePoint.csv
+|
+|-- Logs/
+|   |-- <run-id>/
+|       |-- Launcher.log
+|       |-- Console.log
+|       |-- Events.csv
+|
+|-- Reports/
+    |-- <run-id>/
+        |-- Compatibility.csv
+        |-- Classification.csv
+        |-- SystemHealth.csv
+        |-- SystemRestorePoint.csv
+        |-- Final_Report.html
 ```
 
-File tertentu hanya tersedia bila tahap terkait berhasil dijalankan. Jangan unggah log/backup asli ke GitHub publik: dapat berisi MachineGuid, SID, nama pengguna, path, dan inventaris perangkat.
+File tertentu hanya tersedia apabila tahapan terkait berhasil dijalankan.
 
-## Recovery
+Jangan mengunggah log dan backup asli ke GitHub publik karena dapat berisi MachineGuid, SID, nama pengguna, lokasi file dan inventaris perangkat.
 
-Jalankan Restore CMD yang dibuat otomatis sebagai administrator, pilih backup yang sesuai, periksa preview dan ketik `RESTORE`. Engine memvalidasi hash dan identitas instalasi Windows. Restore CMD menangani Memory Compression (jika didukung), automatic pagefile dan kebijakan registry yang dicadangkan. Pagefile manual, startup dan reinstall aplikasi membutuhkan tindakan manual. Restore CMD tidak mengembalikan file temp yang dihapus. Backup frekuensi restore point tersedia untuk pemulihan manual jika proses terputus mendadak.
+---
 
-Untuk Windows System Restore, jalankan `rstrui.exe` dan pilih restore point yang sesuai. System Restore bukan pengganti backup data atau system image. Keberhasilan pembuatan restore point tidak membuktikan keberhasilan pemulihan aktual.
+## Pemulihan Sistem (Recovery)
 
-## Exit codes
+### Restore CMD
 
-| Code | Arti |
+Jalankan Restore CMD yang dibuat secara otomatis sebagai Administrator.
+
+1. Pilih backup yang sesuai.
+2. Periksa pratinjau konfigurasi pemulihan.
+3. Ketik `RESTORE` untuk memberikan konfirmasi.
+4. Tunggu proses pemulihan selesai.
+5. Periksa hasil validasi.
+
+Engine memvalidasi hash SHA-256 dan identitas instalasi Windows sebelum melakukan pemulihan.
+
+Restore CMD menangani:
+
+- Memory Compression jika didukung.
+- Automatic Pagefile.
+- Windows Update Policy.
+- Microsoft Edge Policy.
+- Windows Widgets Policy.
+
+Konfigurasi pagefile manual, startup dan instalasi ulang aplikasi membutuhkan tindakan manual.
+
+Restore CMD tidak mengembalikan file sementara yang telah dihapus.
+
+Backup frekuensi restore point tersedia untuk pemulihan manual apabila proses terputus secara mendadak.
+
+### Windows System Restore
+
+Jalankan perintah berikut:
+
+```cmd
+rstrui.exe
+```
+
+Pilih Restore Point yang dibuat oleh Smart Office Debloat.
+
+System Restore bukan pengganti backup data atau system image.
+
+Keberhasilan pembuatan Restore Point tidak membuktikan keberhasilan pemulihan aktual.
+
+---
+
+## Kode Status Eksekusi
+
+| Kode | Status | Keterangan |
+|---|---|---|
+| 0 | SUCCESS | Tidak ada kegagalan atau tindakan manual yang tercatat |
+| 1 | FATAL ERROR | Engine atau pemeriksaan pemulihan gagal |
+| 2 | PARTIAL FAILURE | Kegagalan satu atau beberapa tahap |
+| 3 | MANUAL ACTION | Tindakan manual atau restart mungkin diperlukan |
+
+Kode 3 tidak selalu menunjukkan kegagalan sistem.
+
+Periksa log dan laporan akhir untuk mengetahui tindakan yang diperlukan.
+
+---
+
+## Status Pengujian
+
+### Windows 10 Pro
+
+| Informasi | Keterangan |
 |---|---|
-| 0 | Tidak ada kegagalan atau tindakan manual yang tercatat |
-| 1 | Fatal error / recovery gate gagal |
-| 2 | Kegagalan satu atau beberapa tahap |
-| 3 | Tindakan manual atau restart diperlukan |
+| Sistem Operasi | Windows 10 Pro |
+| Build | 19045 |
+| Arsitektur | 64-bit |
+| Windows PowerShell | 5.1 |
+| Status Eksekusi | Berhasil |
+| Penghapusan Terverifikasi | 53 entri |
+| Nama Aplikasi Unik Dihapus | 28 |
+| Tindakan Manual | 2 |
+| Kegagalan Penghapusan | 0 |
+| Restart Otomatis | Tidak |
 
-## Batasan dan keamanan
+Pengujian berhasil menjalankan mekanisme pemulihan awal, inventarisasi aplikasi, klasifikasi aplikasi, optimasi konfigurasi, penghapusan paket Appx, Provisioned Packages dan aplikasi desktop.
+
+Microsoft Edge Desktop dan Microsoft OneDrive memerlukan tindakan manual.
+
+### Windows 11 Home Single Language
+
+| Informasi | Keterangan |
+|---|---|
+| Sistem Operasi | Windows 11 Home Single Language |
+| Build | 26100 |
+| Arsitektur | 64-bit |
+| Windows PowerShell | 5.1 |
+| Status Eksekusi | Berhasil |
+| Pembuatan Restore CMD | Berhasil |
+| Verifikasi Recovery Manifest | Berhasil |
+| Pembuatan System Restore Point | Berhasil |
+| Pengembalian Frekuensi Restore Point | Berhasil |
+| Rendering Multi-Color Console | Berhasil |
+| Restart Otomatis | Tidak |
+
+Eksekusi berakhir dengan kode 3 karena Microsoft OneDrive, Microsoft Edge dan Microsoft Teams Meeting Add-in memerlukan tindakan manual.
+
+Pengujian ini tidak membuktikan keberhasilan pemulihan aktual atau peningkatan performa.
+
+---
+
+## Pengujian Keamanan — VirusTotal
+
+Smart Office Debloat V8.3.3 telah melalui pemindaian keamanan menggunakan VirusTotal untuk membantu mendeteksi indikasi virus, malware, trojan dan perangkat lunak berbahaya.
+
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F61%20Detections-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
+
+### Hasil Pemindaian Keamanan
+
+| Informasi | Keterangan |
+|---|---|
+| Platform Pengujian | VirusTotal |
+| Nama File | Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd |
+| Versi | V8.3.3 Professional Console Edition |
+| Ukuran File | 51.01 KB |
+| Jumlah Engine Keamanan | 61 |
+| Jumlah Deteksi Malware | 0 |
+| Detection Ratio | 0/61 |
+| Hasil Pemindaian | Tidak terdeteksi sebagai malware pada saat pengujian |
+
+### SHA-256 File
+
+```text
+8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8
+```
+
+Hash SHA-256 dapat digunakan untuk memeriksa apakah file yang diunduh identik dengan file yang telah melalui pemindaian VirusTotal.
+
+### Verifikasi SHA-256
+
+Pengguna dapat memeriksa hash file menggunakan Command Prompt:
+
+```cmd
+certutil -hashfile Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd SHA256
+```
+
+Bandingkan hasil hash dengan SHA-256 yang tercantum pada dokumentasi ini.
+
+### Bukti Pengujian VirusTotal
+
+![Hasil Pengujian VirusTotal](assets/virustotal-v8.3.3.png)
+
+### Verifikasi Independen
+
+Hasil pemindaian dapat diperiksa secara langsung melalui tautan berikut:
+
+[**Lihat Hasil Analisis VirusTotal**](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
+
+### Prinsip Transparansi dan Keamanan
+
+Smart Office Debloat dikembangkan dengan pendekatan transparansi dan keamanan, meliputi:
+
+- Source code terbuka dengan MIT License.
+- Source code dapat diperiksa, dipelajari dan dikembangkan.
+- Tidak menggunakan obfuscation pada engine utama.
+- Tidak menggunakan encoding Base64 untuk menyembunyikan engine utama.
+- Tidak menonaktifkan Microsoft Defender secara langsung.
+- Tidak menghapus aplikasi yang tidak dikenal secara otomatis.
+- Tidak melakukan pembersihan registry secara agresif.
+- Tidak melakukan forced RAM trimming.
+- Tidak mengubah konfigurasi Windows Services secara langsung.
+- Tidak melakukan restart sistem secara otomatis.
+- Pencadangan konfigurasi sebelum optimasi.
+- Verifikasi integritas backup menggunakan SHA-256.
+- Pembuatan System Restore Point sebelum optimasi.
+- Pencatatan aktivitas melalui log dan laporan lokal.
+
+### Catatan Keamanan
+
+Hasil pemindaian 0/61 menunjukkan bahwa tidak ada engine keamanan yang menandai file tersebut sebagai malware pada saat pengujian dilakukan.
+
+Hasil pemindaian bukan jaminan keamanan mutlak dan bukan sertifikasi keamanan software.
+
+Hasil tersebut hanya berlaku untuk file dengan hash SHA-256 yang tercantum dalam dokumentasi ini.
+
+Setiap perubahan source code, modifikasi file atau pembaruan versi disarankan melalui pengujian keamanan ulang.
+
+---
+
+## Batasan dan Keamanan
 
 - Penurunan penggunaan RAM dan peningkatan performa tidak dijamin.
 
 - Tidak ada registry cleaner, forced RAM trimming, konfigurasi service langsung atau restart otomatis.
-- Uninstaller vendor dapat mengubah komponen miliknya sendiri; penghapusan aplikasi dapat mengurangi fungsi yang bergantung padanya.
-- Windows Update otomatis dinonaktifkan melalui kebijakan; jadwalkan patch keamanan secara manual. Jangan gunakan pada perangkat produksi tanpa persetujuan dan pengujian.
-- Restore Point dapat gagal akibat VSS, kebijakan, ruang disk atau konfigurasi Windows. Jika gagal, optimasi dibatalkan. System Protection dapat tetap aktif setelah eksekusi.
-- Audit uninstaller yang hilang bukan bukti aplikasi sudah tidak terpasang. Tidak ada penghapusan otomatis entri registry orphan.
+
+- Uninstaller vendor dapat mengubah komponen miliknya sendiri. Penghapusan aplikasi dapat mengurangi fungsi yang bergantung padanya.
+
+- Windows Update otomatis dinonaktifkan melalui kebijakan. Jadwalkan pemasangan patch keamanan secara manual.
+
+- Jangan gunakan pada perangkat produksi tanpa persetujuan dan pengujian.
+
+- Restore Point dapat gagal akibat VSS, kebijakan, ruang disk atau konfigurasi Windows. Jika gagal, optimasi dibatalkan.
+
+- System Protection dapat tetap aktif setelah eksekusi.
+
+- Audit uninstaller yang hilang bukan bukti aplikasi sudah tidak terpasang.
+
+- Tidak ada penghapusan otomatis entri registry orphan.
+
 - SHA-256 memeriksa integritas file snapshot, bukan tanda tangan digital atau autentikasi sumber.
-- Pengujian parser PowerShell, runtime pada Windows 8/8.1/10 serta pemulihan aktual masih diperlukan. Uji pada VM atau komputer nonkritis sebelum deployment massal.
 
-## Status pengujian
+- Pengelolaan startup masih terbatas pada daftar nama aplikasi tertentu.
 
-Pada Windows 11 Home Single Language build 26100, pembuatan Restore CMD, verifikasi manifest, pembuatan restore point, pengembalian frekuensi restore point, dan rendering console berhasil. Eksekusi berakhir dengan kode 3 karena OneDrive, Edge dan Teams Meeting Add-in memerlukan tindakan manual. Pengujian ini tidak membuktikan keberhasilan pemulihan aktual atau peningkatan performa.
+- Tidak semua aplikasi startup dinonaktifkan secara otomatis.
+
+- Pengujian parser PowerShell, runtime Windows 8 dan Windows 8.1 serta pemulihan aktual masih diperlukan.
+
+- Uji pada mesin virtual atau komputer nonkritis sebelum penerapan massal.
+
+---
 
 ## Changelog V8.3.3
 
-- Pewarnaan console berdasarkan status, kategori dan kolom.
-- Perbaikan tabel proses dan inventaris aplikasi.
-- Penghapusan pengulangan informasi lokasi output dan kredit developer.
-- Dual Recovery Engine dan arsitektur CMD standalone dipertahankan.
+- Peningkatan pewarnaan console berdasarkan status, kategori dan kolom.
+- Perbaikan tampilan tabel proses.
+- Perbaikan tampilan inventaris aplikasi.
+- Peningkatan tampilan klasifikasi aplikasi.
+- Peningkatan tampilan informasi CPU dan RAM.
+- Peningkatan tampilan laporan akhir.
+- Penghapusan pengulangan informasi lokasi output.
+- Penghapusan pengulangan kredit developer.
+- Dual Recovery Engine dipertahankan.
+- Arsitektur CMD standalone dipertahankan.
 
-## Developer
+### Pembaruan Dokumentasi
+
+- Penambahan hasil pengujian Windows 10 Pro.
+- Penambahan hasil pengujian Windows 11 Home Single Language.
+- Penambahan dokumentasi pengujian VirusTotal.
+- Penambahan hash SHA-256 file.
+- Penambahan panduan verifikasi integritas file.
+- Penambahan badge keamanan VirusTotal.
+- Penetapan MIT License.
+
+---
+
+## Privasi dan Keamanan Data
+
+Smart Office Debloat melakukan pemrosesan informasi sistem secara lokal.
+
+File backup, log dan laporan dapat berisi:
+
+- Nama komputer.
+- Nama pengguna.
+- Informasi perangkat keras.
+- Informasi aplikasi.
+- Informasi proses.
+- Konfigurasi registry.
+- Lokasi file.
+- MachineGuid.
+- Security Identifier (SID).
+
+Jangan mengunggah file backup, log, Restore CMD atau laporan asli ke repository publik tanpa memeriksa dan menghapus informasi sensitif.
+
+---
+
+## Pengembang
 
 **Rizki Alam Ramdhani**
 
-Version: **8.3.3 Professional Console Edition**
+**Majalengka Cyber Tester**
 
-## License
+| Informasi | Keterangan |
+|---|---|
+| Nama Proyek | Smart Office Debloat |
+| Versi | 8.3.3 |
+| Edisi | Professional Console Edition |
+| Pengembang | Rizki Alam Ramdhani |
+| Bahasa | CMD dan Windows PowerShell |
+| Lisensi | MIT License |
+| Status | Release Candidate |
+
+Repository Resmi:
+
+https://github.com/MajalengkaCyberTester/Smart-Office-Debloat
+
+---
+
+## Kontribusi
+
+Kontribusi dari komunitas terbuka untuk membantu pengembangan Smart Office Debloat.
+
+Bentuk kontribusi dapat berupa:
+
+- Pelaporan bug.
+- Pengujian kompatibilitas Windows.
+- Perbaikan source code.
+- Peningkatan keamanan.
+- Peningkatan dokumentasi.
+- Pengembangan fitur baru.
+- Peningkatan mekanisme pemulihan.
+- Peningkatan antarmuka console.
+
+Gunakan GitHub Issues untuk melaporkan masalah dan Pull Request untuk mengajukan perubahan source code.
+
+Seluruh kontribusi dan distribusi ulang harus mengikuti ketentuan MIT License.
+
+---
+
+## Lisensi
 
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-Smart Office Debloat is licensed under the MIT License.
+Smart Office Debloat dilisensikan di bawah **MIT License**.
 
-Copyright (c) 2026 Rizki Alam Ramdhani.
+**Copyright (c) 2026 Rizki Alam Ramdhani**
 
-You are free to use, modify, develop, and redistribute
-this software, including for commercial purposes,
-provided that the original copyright and license
-notices are preserved.
+Pengguna diberikan kebebasan untuk:
 
-See the [LICENSE](LICENSE) file for full license terms.
+- Menggunakan software untuk keperluan pribadi maupun komersial.
+- Mempelajari source code.
+- Memodifikasi source code.
+- Mengembangkan fitur baru.
+- Melakukan fork repository.
+- Mendistribusikan ulang software.
+- Mengintegrasikan software ke dalam proyek lainnya.
+
+Dengan ketentuan bahwa pemberitahuan hak cipta asli dan teks MIT License tetap disertakan dalam setiap salinan atau bagian substansial dari software.
+
+Software ini disediakan sebagaimana adanya (AS IS), tanpa jaminan dalam bentuk apa pun, sesuai ketentuan MIT License.
+
+Untuk informasi lengkap, silakan lihat file [LICENSE](LICENSE).
+
+---
+
+## Dukungan Proyek
+
+Jika Smart Office Debloat bermanfaat bagi Anda:
+
+- Berikan Star pada repository GitHub.
+- Bagikan repository kepada pengguna lain.
+- Laporkan bug melalui GitHub Issues.
+- Bagikan hasil pengujian kompatibilitas.
+- Berkontribusi dalam pengembangan proyek.
+
+---
+
+<div align="center">
+
+# SMART OFFICE DEBLOAT
+
+### Professional Console Edition
+
+![Version](https://img.shields.io/badge/Version-8.3.3-brightgreen?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F61-brightgreen?style=for-the-badge&logo=virustotal)
+
+**Optimize. Protect. Recover.**
+
+**Optimalkan. Lindungi. Pulihkan.**
+
+**Developed by Rizki Alam Ramdhani**
+
+**Majalengka Cyber Tester**
+
+Copyright © 2026 Rizki Alam Ramdhani
+
+Licensed under the MIT License
+
+</div>
