@@ -6,14 +6,6 @@
 
 Portable Windows optimization and application cleanup tool berbasis CMD dan Windows PowerShell, dengan pendekatan allowlist, audit sistem, dan Dual Recovery Engine. Dirancang untuk komputer perkantoran dengan sumber daya terbatas.
 
-## Screenshots
-
-![Professional Console dan Recovery](assets/screenshot-01.png)
-![Process Scanner dan Application Classification](assets/screenshot-02.png)
-![Optimization Engine](assets/screenshot-03.png)
-
-> Screenshot aktual V8.3.3 pada Windows 11. Unggah ketiga gambar ke folder `assets` dengan nama di atas; potong atau samarkan informasi perangkat dan penggunaan RAM yang tidak ingin dipublikasikan.
-
 ## Fitur utama
 
 - **Professional Multi-Color Console:** tema hitam, warna status dan kategori, tabel proses, lebar separator adaptif, 14 tahapan bernomor, timer dan laporan akhir.
@@ -148,4 +140,15 @@ Version: **8.3.3 Professional Console Edition**
 
 ## License
 
-Lisensi belum ditentukan oleh pengembang. Tidak ada lisensi open-source yang diasumsikan dalam paket dokumentasi ini.
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+Smart Office Debloat is licensed under the MIT License.
+
+Copyright (c) 2026 Rizki Alam Ramdhani.
+
+You are free to use, modify, develop, and redistribute
+this software, including for commercial purposes,
+provided that the original copyright and license
+notices are preserved.
+
+See the [LICENSE](LICENSE) file for full license terms.
