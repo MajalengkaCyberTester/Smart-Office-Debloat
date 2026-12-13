@@ -1,12 +1,12 @@
+# Smart Office Debloat — Professional GUI & Console Edition
 
-# Smart Office Debloat V8.3.3 — Professional Console Edition
-
-![Version](https://img.shields.io/badge/version-8.3.3-22c55e)
+![GUI](https://img.shields.io/badge/GUI-8.4.40-2563eb)
+![Console](https://img.shields.io/badge/Console-8.3.3-22c55e)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
 ![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5391FE)
 ![Status](https://img.shields.io/badge/status-release%20candidate-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
-[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F61%20Detections-brightgreen?logo=virustotal)](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal%20CMD-0%2F61%20Detections-brightgreen?logo=virustotal)](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
 
 **Dev by Rizki Alam Ramdhani**
 
@@ -24,7 +24,47 @@ Dirancang untuk membantu pemeliharaan komputer pribadi, perkantoran, perusahaan,
 
 ---
 
-## Fitur Utama
+## Edisi Smart Office Debloat
+
+| Edisi | Versi | Antarmuka |
+|---|---|---|
+| Professional GUI Edition | 8.4.40 | Grafis |
+| Professional Console Edition | 8.3.3 | CMD dan Windows PowerShell |
+
+## Professional GUI Edition V8.4.40
+
+![Antarmuka Smart Office Debloat GUI V8.4.40](assets/gui-v8.4.40.png)
+
+Versi GUI menyediakan antarmuka grafis bertema gelap dengan navigasi berbahasa Indonesia untuk memudahkan pengelolaan dan optimasi Windows.
+
+### Fitur GUI
+
+- Dashboard pemantauan CPU, memori, disk sistem dan jumlah target aplikasi.
+- Pemindaian ulang dan pemilihan cakupan pengguna.
+- Daftar target penghapusan otomatis serta pilihan aplikasi tambahan.
+- Pilihan startup yang akan dinonaktifkan.
+- Menu pengelolaan aplikasi, proses, jendela aplikasi, startup dan layanan.
+- Log aktivitas dengan pencarian, filter, opsi mengikuti log dan menyalin aktivitas.
+- Indikator kemajuan optimasi dan status tindak lanjut.
+- Menu riwayat hasil dan pemulihan.
+
+### Penggunaan GUI
+
+1. Jalankan aplikasi GUI dari distribusi tepercaya dengan hak administrator.
+2. Periksa target bawaan dan pilihan tambahan sebelum memulai.
+3. Simpan pekerjaan yang terbuka sebelum menutup aplikasi atau menjalankan optimasi.
+4. Klik **Mulai optimasi**, tunggu proses selesai dan periksa menu **Hasil**.
+5. Gunakan menu **Pemulihan** apabila diperlukan.
+
+Perubahan startup, layanan dan aplikasi tambahan harus ditinjau terlebih dahulu agar tidak mengganggu fungsi operasional Windows.
+
+### Status pengujian GUI
+
+Screenshot menunjukkan eksekusi GUI pada Windows build 26100 (AMD64), dengan status optimasi selesai dan perlu tindak lanjut (kode 3), satu tindakan manual, nol kegagalan tercatat dan tidak memerlukan restart. Pengujian seluruh fungsi menu, kompatibilitas pada versi Windows lain dan pemulihan aktual belum terverifikasi dalam dokumentasi ini.
+
+---
+
+## Fitur Utama Console Edition
 
 - **Professional Multi-Color Console:** tema hitam, warna status dan kategori, tabel proses, lebar separator adaptif, 14 tahapan bernomor, timer dan laporan akhir.
 
@@ -77,7 +117,7 @@ Klasifikasi menggunakan aturan identifikasi yang telah ditentukan dalam source c
 
 ---
 
-## Kompatibilitas Sistem Operasi
+## Kompatibilitas Sistem Operasi — Console Edition
 
 | Sistem Operasi | Windows PowerShell | Status Kompatibilitas |
 |---|---|---|
@@ -108,7 +148,7 @@ Windows 8 dan Windows 8.1 sudah tidak mendapatkan dukungan keamanan reguler dari
 
 ---
 
-## Persyaratan Sistem
+## Persyaratan Sistem — Console Edition
 
 | Komponen | Persyaratan |
 |---|---|
@@ -126,7 +166,7 @@ Batas ruang kosong 1 GB merupakan pemeriksaan awal dan tidak menjamin kecukupan 
 
 ---
 
-## Instalasi dan Penggunaan
+## Instalasi dan Penggunaan — Console Edition
 
 1. Unduh `Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd`.
 2. Simpan file CMD ke folder lokal yang tepercaya dan dapat ditulis.
@@ -150,7 +190,7 @@ Proses otomatis langsung berjalan dan mengubah konfigurasi sistem apabila pemeri
 
 ---
 
-## Alur Kerja
+## Alur Kerja — Console Edition
 
 ```mermaid
 flowchart TD
@@ -172,7 +212,7 @@ flowchart TD
 
 ---
 
-## Aplikasi dan Perlindungan
+## Aplikasi dan Perlindungan — Console Edition
 
 ### Target Penghapusan
 
@@ -302,7 +342,7 @@ Perlindungan aplikasi didasarkan pada aturan identifikasi dalam source code dan 
 
 ---
 
-## Struktur Output
+## Struktur Output — Console Edition
 
 Folder backup, log dan laporan dibuat secara otomatis berdasarkan lokasi file CMD.
 
@@ -344,7 +384,7 @@ Jangan mengunggah log dan backup asli ke GitHub publik karena dapat berisi Machi
 
 ---
 
-## Pemulihan Sistem (Recovery)
+## Pemulihan Sistem (Recovery) — Console Edition
 
 ### Restore CMD
 
@@ -403,7 +443,7 @@ Periksa log dan laporan akhir untuk mengetahui tindakan yang diperlukan.
 
 ---
 
-## Status Pengujian
+## Status Pengujian — Console Edition
 
 ### Windows 10 Pro
 
@@ -450,7 +490,7 @@ Pengujian ini tidak membuktikan keberhasilan pemulihan aktual atau peningkatan p
 
 Smart Office Debloat V8.3.3 telah melalui pemindaian keamanan menggunakan VirusTotal untuk membantu mendeteksi indikasi virus, malware, trojan dan perangkat lunak berbahaya.
 
-[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F61%20Detections-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal%20CMD-0%2F61%20Detections-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
 
 ### Hasil Pemindaian Keamanan
 
@@ -483,17 +523,13 @@ certutil -hashfile Smart_Office_Debloat_V8.3.3_Professional_Rizki.cmd SHA256
 
 Bandingkan hasil hash dengan SHA-256 yang tercantum pada dokumentasi ini.
 
-### Bukti Pengujian VirusTotal
-
-![Hasil Pengujian VirusTotal](assets/virustotal-v8.3.3.png)
-
 ### Verifikasi Independen
 
 Hasil pemindaian dapat diperiksa secara langsung melalui tautan berikut:
 
 [**Lihat Hasil Analisis VirusTotal**](https://www.virustotal.com/gui/file/8675f13d975534eb0056ea557497dca390e20536f755d4520f49f60af7b007e8)
 
-### Prinsip Transparansi dan Keamanan
+### Prinsip Transparansi dan Keamanan — Console Edition
 
 Smart Office Debloat dikembangkan dengan pendekatan transparansi dan keamanan, meliputi:
 
@@ -518,13 +554,13 @@ Hasil pemindaian 0/61 menunjukkan bahwa tidak ada engine keamanan yang menandai 
 
 Hasil pemindaian bukan jaminan keamanan mutlak dan bukan sertifikasi keamanan software.
 
-Hasil tersebut hanya berlaku untuk file dengan hash SHA-256 yang tercantum dalam dokumentasi ini.
+Hasil tersebut hanya berlaku untuk file CMD V8.3.3 dengan hash SHA-256 yang tercantum dalam dokumentasi ini. Hasil pemindaian GUI V8.4.40 belum tersedia dan tidak dapat disamakan dengan hasil Console Edition.
 
 Setiap perubahan source code, modifikasi file atau pembaruan versi disarankan melalui pengujian keamanan ulang.
 
 ---
 
-## Batasan dan Keamanan
+## Batasan dan Keamanan — Console Edition
 
 - Penurunan penggunaan RAM dan peningkatan performa tidak dijamin.
 
@@ -610,10 +646,11 @@ Jangan mengunggah file backup, log, Restore CMD atau laporan asli ke repository 
 | Informasi | Keterangan |
 |---|---|
 | Nama Proyek | Smart Office Debloat |
-| Versi | 8.3.3 |
-| Edisi | Professional Console Edition |
+| Versi GUI | 8.4.40 |
+| Versi Console | 8.3.3 |
+| Edisi | Professional GUI & Console Edition |
 | Pengembang | Rizki Alam Ramdhani |
-| Bahasa | CMD dan Windows PowerShell |
+| Bahasa Console | CMD dan Windows PowerShell |
 | Lisensi | MIT License |
 | Status | Release Candidate |
 
@@ -636,7 +673,7 @@ Bentuk kontribusi dapat berupa:
 - Peningkatan dokumentasi.
 - Pengembangan fitur baru.
 - Peningkatan mekanisme pemulihan.
-- Peningkatan antarmuka console.
+- Peningkatan antarmuka GUI dan console.
 
 Gunakan GitHub Issues untuk melaporkan masalah dan Pull Request untuk mengajukan perubahan source code.
 
@@ -686,11 +723,12 @@ Jika Smart Office Debloat bermanfaat bagi Anda:
 
 # SMART OFFICE DEBLOAT
 
-### Professional Console Edition
+### Professional GUI & Console Edition
 
-![Version](https://img.shields.io/badge/Version-8.3.3-brightgreen?style=for-the-badge)
+![GUI](https://img.shields.io/badge/GUI-8.4.40-blue?style=for-the-badge)
+![Console](https://img.shields.io/badge/Console-8.3.3-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F61-brightgreen?style=for-the-badge&logo=virustotal)
+![VirusTotal](https://img.shields.io/badge/VirusTotal%20CMD-0%2F61-brightgreen?style=for-the-badge&logo=virustotal)
 
 **Optimize. Protect. Recover.**
 
