@@ -1,8 +1,9 @@
 # Smart Office Debloat — Professional GUI & Console Edition
 
-![GUI](https://img.shields.io/badge/GUI-8.4.40-2563eb)
+![GUI](https://img.shields.io/badge/GUI-8.4.42-2563eb)
 ![Console](https://img.shields.io/badge/Console-8.3.3-22c55e)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
+![Python](https://img.shields.io/badge/GUI-Python-3776AB)
 ![PowerShell](https://img.shields.io/badge/PowerShell-3.0%2B-5391FE)
 ![Status](https://img.shields.io/badge/status-release%20candidate-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -16,7 +17,7 @@
 
 ## Tentang Proyek
 
-Smart Office Debloat merupakan tools portabel untuk optimasi konfigurasi Windows, pengelolaan aplikasi, pembersihan bloatware, pemeriksaan kesehatan sistem, dan pemulihan konfigurasi berbasis CMD dan Windows PowerShell.
+Smart Office Debloat merupakan tools portabel untuk optimasi konfigurasi Windows, pengelolaan aplikasi, pembersihan bloatware, pemeriksaan kesehatan sistem, dan pemulihan konfigurasi yang tersedia dalam edisi GUI berbasis Python dan edisi Console berbasis CMD serta Windows PowerShell.
 
 Tools ini menggunakan pendekatan daftar aplikasi yang disetujui (allowlist), audit sistem, perlindungan aplikasi produktivitas, serta Dual Recovery Engine.
 
@@ -28,12 +29,12 @@ Dirancang untuk membantu pemeliharaan komputer pribadi, perkantoran, perusahaan,
 
 | Edisi | Versi | Antarmuka |
 |---|---|---|
-| Professional GUI Edition | 8.4.40 | Grafis |
+| Professional Python Edition (GUI) | 8.4.42 | Grafis |
 | Professional Console Edition | 8.3.3 | CMD dan Windows PowerShell |
 
-## Professional GUI Edition V8.4.40
+## Professional Python Edition (GUI) V8.4.42
 
-![Antarmuka Smart Office Debloat GUI V8.4.40](assets/gui-v8.4.40.png)
+![Antarmuka Smart Office Debloat GUI V8.4.42](assets/gui-v8.4.42.png)
 
 Versi GUI menyediakan antarmuka grafis bertema gelap dengan navigasi berbahasa Indonesia untuk memudahkan pengelolaan dan optimasi Windows.
 
@@ -60,7 +61,17 @@ Perubahan startup, layanan dan aplikasi tambahan harus ditinjau terlebih dahulu 
 
 ### Status pengujian GUI
 
-Screenshot menunjukkan eksekusi GUI pada Windows build 26100 (AMD64), dengan status optimasi selesai dan perlu tindak lanjut (kode 3), satu tindakan manual, nol kegagalan tercatat dan tidak memerlukan restart. Pengujian seluruh fungsi menu, kompatibilitas pada versi Windows lain dan pemulihan aktual belum terverifikasi dalam dokumentasi ini.
+Screenshot V8.4.42 menunjukkan aplikasi berjalan pada Windows build 26100 (AMD64) dengan hak administrator. Dialog About mengonfirmasi Professional Python Edition, kredit pengembang, penghapusan aplikasi yang disetujui dan tanpa restart otomatis.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Inventaris aplikasi | 491 entri |
+| Target bawaan | 36 entri |
+| Aplikasi dalam daftar uninstall otomatis | 17 aplikasi |
+| Entri dilindungi | 341 |
+| Status audit | Selesai, inventaris tersedia |
+
+Screenshot ini menunjukkan tahap audit sebelum optimasi, bukan hasil penghapusan atau pemulihan. Pengujian seluruh fungsi menu, kompatibilitas Windows lain dan pemulihan aktual V8.4.42 belum terverifikasi dalam dokumentasi ini.
 
 ---
 
@@ -554,7 +565,7 @@ Hasil pemindaian 0/61 menunjukkan bahwa tidak ada engine keamanan yang menandai 
 
 Hasil pemindaian bukan jaminan keamanan mutlak dan bukan sertifikasi keamanan software.
 
-Hasil tersebut hanya berlaku untuk file CMD V8.3.3 dengan hash SHA-256 yang tercantum dalam dokumentasi ini. Hasil pemindaian GUI V8.4.40 belum tersedia dan tidak dapat disamakan dengan hasil Console Edition.
+Hasil tersebut hanya berlaku untuk file CMD V8.3.3 dengan hash SHA-256 yang tercantum dalam dokumentasi ini. Hasil pemindaian GUI V8.4.42 belum tersedia dan tidak dapat disamakan dengan hasil Console Edition.
 
 Setiap perubahan source code, modifikasi file atau pembaruan versi disarankan melalui pengujian keamanan ulang.
 
@@ -605,6 +616,12 @@ Setiap perubahan source code, modifikasi file atau pembaruan versi disarankan me
 - Dual Recovery Engine dipertahankan.
 - Arsitektur CMD standalone dipertahankan.
 
+## Pembaruan GUI V8.4.42
+
+- Pembaruan versi dan identitas Professional Python Edition.
+- Screenshot aktual dashboard dan dialog About.
+- Dokumentasi hasil audit inventaris aplikasi.
+
 ### Pembaruan Dokumentasi
 
 - Penambahan hasil pengujian Windows 10 Pro.
@@ -646,10 +663,11 @@ Jangan mengunggah file backup, log, Restore CMD atau laporan asli ke repository 
 | Informasi | Keterangan |
 |---|---|
 | Nama Proyek | Smart Office Debloat |
-| Versi GUI | 8.4.40 |
+| Versi GUI | 8.4.42 |
 | Versi Console | 8.3.3 |
 | Edisi | Professional GUI & Console Edition |
 | Pengembang | Rizki Alam Ramdhani |
+| Bahasa GUI | Python |
 | Bahasa Console | CMD dan Windows PowerShell |
 | Lisensi | MIT License |
 | Status | Release Candidate |
@@ -725,7 +743,7 @@ Jika Smart Office Debloat bermanfaat bagi Anda:
 
 ### Professional GUI & Console Edition
 
-![GUI](https://img.shields.io/badge/GUI-8.4.40-blue?style=for-the-badge)
+![GUI](https://img.shields.io/badge/GUI-8.4.42-blue?style=for-the-badge)
 ![Console](https://img.shields.io/badge/Console-8.3.3-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 ![VirusTotal](https://img.shields.io/badge/VirusTotal%20CMD-0%2F61-brightgreen?style=for-the-badge&logo=virustotal)
